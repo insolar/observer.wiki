@@ -4,14 +4,14 @@
 
 | Field             | Data type      | Default value | Mandatory | Description                                                                                                                                              |
 |-------------------|----------------|---------------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| deposit_ref       | bytea          |               | Yes       | Insolar Reference of the deposit object.                                                                                                                  |
+| deposit_ref       | bytea          |               | Yes       | Insolar reference to the deposit object.                                                                                                                  |
 | status            | deposit_status |               | Yes       | Status of ??? ('created', 'confirmed').                                                                                                                   |
 | eth_hash          | varchar(256)   |               | Yes       | Hash of the migration transaction on Ethereum.                                                                                                            |
-| member_ref        | bytea          |               | No        | Insolar Reference of the member object.                                                                                                                   |
+| member_ref        | bytea          |               | No        | Insolar reference to the member object.                                                                                                                   |
 | transfer_date     | bigint         |               | No        | Deposit creation time in Unix format.                                                                                                                     |
 | hold_release_date | bigint         | 0             | Yes       | Releasing funds time in Unix format.                                                                                                                      |
 | amount            | varchar(256)   |               | Yes       | Total XNS amount. Applied while counting up released and on-hold funds, in combination with 'balance' and the current time.                              |
-| balance           | varchar(256)   |               | Yes       | Amount of released funds on the deposit account.Applied while counting up released and on-hold funds, in combination with 'amount' and the current time. |
+| balance           | varchar(256)   |               | Yes       | Amount of released funds on the deposit account. Applied while counting up released and on-hold funds, in combination with 'amount' and the current time. |
 | deposit_state     | bytea          |               | Yes       | Auxiliary field.                                                                                                                                         |
 | deposit_number    | bigint         |               | No        | Sequence number of the deposit.                                                                                                                          |
 | vesting           | bigint         | 0             | Yes       | Vesting period.                                                                                                                                          |
@@ -24,4 +24,19 @@
 | id         | serial    |               | Yes       | Key ???        |
 | version    | bigint    |               | No        | Version ???    |
 | created_at | timestamp |               | No        | Migration date |
+
+## Table members
+
+| Field             | Data type     | Default value | Mandatory | Description                                                                                                                                                                                                                                                                                       |
+|-------------------|---------------|---------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| member_ref        | bytea         |               | Yes       | Insolar reference to the member object                                                                                                                                                                                                                                                            |
+| balance           | varchar(256)  |               | No        | Balance of the XNS account                                                                                                                                                                                                                                                                        |
+| migration_address | varchar(256)  |               | No        | Migration address on Ethereum in the form of an Ethereum public key hash. Used for migrating INS onto Insolar and exchanging INS to XNS (1:10). When sending to the address an N number of INS, Insolar Platform creates a new deposit account in the user's wallet and transfers N*10 XNS to it. |
+| status            | varchar(256)  |               | No        | Auxiliary field.                                                                                                                                                                                                                                                                                  |
+| wallet_ref        | bytea         |               | No        | Insolar reference to the member's Insolar Wallet object.                                                                                                                                                                                                                                          |
+| account_state     | bytea         |               | Yes       | Insolar ID—a unified record ID. UNIFIED???                                                                                                                                                                                                                                                        |
+| account_ref       | bytea         |               | No        | Insolar Reference to the member's account object                                                                                                                                                                                                                                                  |
+| public_key        | varchar(1024) |               |           | Member's public key (WHICH NETWORK?)                                                                                                                                                                                                                                                              |
+
+## Table 
 
