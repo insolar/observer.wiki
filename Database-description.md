@@ -1,4 +1,4 @@
-# Database description for Insolar Observer database 
+# Database description
 
 ## Table deposits
 
