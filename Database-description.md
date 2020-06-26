@@ -16,3 +16,12 @@
 | deposit_number    | bigint         |               | No        | Sequence number of the deposit.                                                                                                                          |
 | vesting           | bigint         | 0             | Yes       | Vesting period.                                                                                                                                          |
 | vesting_step      | bigint         | 0             | Yes       | Duration of the vesting step.                                                                                                                            |
+
+## Table gopg_migrations
+
+| Field      | Data type | Default value | Mandatory | Description    |
+|------------|-----------|---------------|-----------|----------------|
+| id         | serial    |               | Yes       | Key ???        |
+| version    | bigint    |               | No        | Version ???    |
+| created_at | timestamp |               | No        | Migration date |
+
