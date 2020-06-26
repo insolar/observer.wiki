@@ -1,5 +1,7 @@
 # Insolar Observer database
 
+## Table deposits
+
 | Field             | Data type      | Default value | Mandatory | Description                                                                                                                                              |
 |-------------------|----------------|---------------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | deposit_ref       | bytea          |               | Yes       | Insolar Reference of the deposit object                                                                                                                  |
