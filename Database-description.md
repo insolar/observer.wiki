@@ -1,5 +1,3 @@
-# Database description
-
 ## Table deposits
 
 | Field             | Data type      | Default value | Mandatory | Description                                                                                                                                              |
