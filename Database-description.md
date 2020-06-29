@@ -1,4 +1,4 @@
-## Table deposits
+## Table `deposits`
 
 | Field             | Data type      | Default value | Mandatory | Description                                                                                                                                              |
 |-------------------|----------------|---------------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -81,4 +81,12 @@ Table contains raw result data (for the requests) stored on the HME.
 
 ## Table raw_side_effects
 
-Table contains cached time-related data (record activate, amends and deactivates) that est-result в текущем пульсе.
+Table contains cached time-related data (record activate, amends and deactivates) that hasn't been organized into request-result pairs in the current pulse. This data is cached in case the missing data comes in the subsequent pulses.
+
+| Field            | Data type    | Default value | Mandatory | Description                                                          |
+|------------------|--------------|---------------|-----------|----------------------------------------------------------------------|
+| id               | varchar(256) |               | Yes       | Reference to the object state.                                       |
+| request_id       | varchar(256) |               | Yes       | Reference to the request that caused the object state creation.      |
+| side_effect_body | bytea        |               |           | Record body (what record???). Contains encrypted object state value. |
+
+## Table simple_transactions
