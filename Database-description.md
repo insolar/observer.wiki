@@ -1,4 +1,4 @@
-## Table `deposits`
+## Table deposits
 
 | Field             | Data type      | Default value | Mandatory | Description                                                                                                                                              |
 |-------------------|----------------|---------------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -90,3 +90,21 @@ Table contains cached time-related data (record activate, amends and deactivates
 | side_effect_body | bytea        |               |           | Record body (what record???). Contains encrypted object state value. |
 
 ## Table simple_transactions
+
+| Field               | Data type        | Default value | Mandatory | Description                                                                                                                                                   |
+|---------------------|------------------|---------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| id                  | bigserial        |               | Yes       | Generated ID (WHAT OF???).                                                                                                                                    |
+| tx_id               | bytea            |               | Yes       | Insolar reference to the transaction.                                                                                                                         |
+| status_registered   | boolean          |               | No        | Transaction status (`registered`, `sent`, `received`, `failed`).                                                                                              |
+| type                | transaction_type |               | No        | Transaction type (`unknown`, `transfer`, `migration`, `release`).                                                                                             |
+| pulse_record        | bigint[]         |               | No        | Array of data for transaction index that is built using two elements from the array. This transaction index is built if Saga result hasn't been received yet. |
+| member_from_ref     | bytea            |               | No        | Insolar reference to the sender.                                                                                                                              |
+| member_to_ref       | bytea            |               | No        | Insolar reference to the receiver.                                                                                                                            |
+| deposit_to_ref      | bytea            |               | No        | Insolar reference to the deposit funds are sent to.                                                                                                           |
+| deposit_from_ref    | bytea            |               | No        | Insolar reference to the deposit funds are sent from.                                                                                                         |
+| amount              | text             |               | No        | Amount of transferred XNS.                                                                                                                                    |
+| status_sent         | boolean          |               | No        | Status for Saga request (`true`—sent) upon receiving Saga result.   получен result, enum: "registered"  "sent" "received" "failed" WHAT??? IT IS A BOOL       |
+| status_finished     | boolean          |               | No        | Completion status for Saga request (`true`—completed) upon receiving Saga result.                                                                             |
+| finish_success      | boolean          |               | No        | Success status for Saga request (`true`—finished successfully) supon receiving Saga result.                                                                   |
+| finish_pulse_record | bigint[]         |               |           | Array of data for transaction index that is built using two elements from the array. This transaction index is built if Saga result has been received.        |
+| fee                 | varchar(256)     |               |           | Transaction fee.                                                                                                                                              |
