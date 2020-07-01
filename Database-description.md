@@ -17,7 +17,7 @@
 
 ## Table gopg_migrations
 
-Migration files (to modify sth, create sth) during the migration.
+Table contains migration details.
 
 | Field      | Data type | Default value | Mandatory | Description    |
 |------------|-----------|---------------|-----------|----------------|
