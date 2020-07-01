@@ -57,7 +57,7 @@ Table contains migration addresses. When creating a member, an unused address (`
 | pulse      | bigint       |               | Yes       | Pulse number.                   |
 | pulse_date | bigint       |               | No        | Pulse date.                     |
 | entropy    | varchar(256) |               | No        | Pulse entropy.                  |
-| nodes      | bigint       |               | No        | Number of nodes on the network. |
+| nodes      | bigint       |               | No        | Number of nodes on the network in one pulse. |
 
 
 ## Table raw_requests
