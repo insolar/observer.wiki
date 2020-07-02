@@ -19,11 +19,11 @@
 
 Table contains migration details.
 
-| Field      | Data type | Default value | Mandatory | Description    |
-|------------|-----------|---------------|-----------|----------------|
-| id         | serial    |               | Yes       | Indexing ID.   |
-| version    | bigint    |               | No        | Sequence number of the migration |
-| created_at | timestamp |               | No        | Migration date |
+| Field      | Data type | Default value | Mandatory | Constraint |Description    |
+|------------|-----------|---------------|-----------|------------|----------------|
+| id         | serial    |               | Yes       |  | Indexing ID.   |
+| version    | bigint    |               | No        |   | Sequence number of the migration |
+| created_at | timestamp |               | No        |   | Migration date |
 
 ## Table members
 
