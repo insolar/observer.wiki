@@ -19,15 +19,15 @@
 
 Table contains migration details.
 
-| Field      | Data type | Default value | Mandatory | Constraint | Description    |
+| Field      | Data type | Default value | Mandatory | Description    |
 |------------|-----------|---------------|-----------|----------------|
-| id         | serial    |               | Yes       | Indexing ID.        |
-| version    | bigint    |               | No        | Sequence number of the migration   |
+| id         | serial    |               | Yes       | Indexing ID.   |
+| version    | bigint    |               | No        | Sequence number of the migration |
 | created_at | timestamp |               | No        | Migration date |
 
 ## Table members
 
-| Field             | Data type     | Default value | Mandatory | Description                                                                                                                                                                                                                                                                                       |
+| Field             | Data type     | Default value | Mandatory | Constraint | Description                                                                                                                                                                                                                                                                                       |
 |-------------------|---------------|---------------|-----------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | member_ref        | bytea         |               | Yes       | Primary key       | Insolar reference to the member object                                                                                                                                                                                                                                                            |
 | balance           | varchar(256)  |               | No        | Unique       | Balance of the XNS account                                                                                                                                                                                                                                                                        |
