@@ -7,7 +7,7 @@ At the step of generating configs, you created three configuration files for you
 ## Database parameters for table initiation in PostgreSQL
 
 db:
-  url: postgres://postgres@localhost/postgres?sslmode=disable - connection to your chosen PostgreSQL instance
+  url: db_type://user@host/db?sslmode=disable - connection to your chosen PostgreSQL instance
   poolsize: 100 - fixed maximum number of connections to the database (int)
   attempts: 5 - max number of attempts to reconnect to the database (int)
   attemptinterval: 3s - interval between connection attempts (Go syntax requires explicit declaration of time units: s for seconds, otherwise the value is recognized as nanoseconds; string)
@@ -15,7 +15,7 @@ db:
 ## Observer parameters
 
 log — logging parameters 
-  level: debug — logging level (debug, info)
+  level: debug — logging level (debug, info, error, warning, fatal, panic)
   format: text — log output format (json, text)
   outputtype: stderr — lot output type (stderr, syslog)
   outputparams: "" — output parameters (depends on outputtype)
@@ -26,13 +26,13 @@ db - database parameters
   attempts: 5 - max number of attempts to reconnect to the database (int)
   attemptinterval: 3s - interval between connection attempts (Go syntax requires explicit declaration of time units: s for seconds, otherwise the value is recognized as nanoseconds; string)
 replicator — Observer node parameters
-  addr: 127.0.0.1:5678 — Address of the trusted Heavy Material Node on Insolar MainNet
-  maxtransportmsg: 1073741824 - maximum message size for Observer to send to and receive from the HMN
+  addr: 127.0.0.1:5678 — address of the trusted Heavy Material Node on Insolar MainNet (string)
+  maxtransportmsg: 1073741824 - maximum message size for Observer to send to and receive from the HMN (int)
   attempts: 2147483647 - max number of request attempts to the HMN from Observer (int)
-  attemptinterval: 10s — interval between request attempts; used both in error situations and after full sync with the HMN (string)
-  fastforwardinterval: 250ms - interval between requests while catching up with the latest state of  the HMN  (string)
-  batchsize: 2000 — max size of the record batch for the HMN to stream to Observer. Used to balance the RAM load on Observer (uint32)
-  cachesize: 10000 — ??? (int)
+  attemptinterval: 10s — interval between request attempts in the regular mode == after full sync with the HMN, usually equal to one pulse (string)
+  fastforwardinterval: 250ms - interval between requests in the fast forward mode while catching up with the latest state of  the HMN  (string)
+  batchsize: 2000 — max size of a record batch for the HMN to stream to Observer. Used to balance the RAM load on Observer (uint32)
+  cachesize: 10000 — hot cache for the latest records received from the HME for faster data operation (int)
   auth — authentication parameters
     required: true — binding with the authentication service (mandatory for the current Observer implementation; requires `true` for correct Observer behavior; boolean)
     url: https://{access_token_url} — authentication service address to obtain an authentication token from (string)
