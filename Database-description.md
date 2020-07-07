@@ -1,5 +1,7 @@
 ## Table deposits
 
+Table contains MainNet deposit details, including user account deposits.
+
 | Field             | Data type      | Default value | Mandatory | Constraint | Description                                                                                                                                              |
 |-------------------|----------------|---------------|-----------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | deposit_ref       | bytea          |               | Yes       | Primary key       | MainNet reference to the deposit object.                                                                                                                  |
@@ -17,7 +19,7 @@
 
 ## Table gopg_migrations
 
-Table contains migration details.
+Table contains database migration schema history.
 
 | Field      | Data type | Default value | Mandatory | Constraint |Description    |
 |------------|-----------|---------------|-----------|------------|----------------|
@@ -26,6 +28,8 @@ Table contains migration details.
 | created_at | timestamp |               | No        |   | Migration date |
 
 ## Table members
+
+Table contains member details.
 
 | Field             | Data type     | Default value | Mandatory | Constraint | Description                                                                                                                                                                                                                                                                                       |
 |-------------------|---------------|---------------|-----------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
