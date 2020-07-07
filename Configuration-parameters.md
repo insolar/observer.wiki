@@ -4,58 +4,57 @@ At the step of generating configs, you created three configuration files for you
 * `observer.yaml` with parameters for your Observer node.
 * `observerapi.yaml` with parameters for your Observer node API.
 
-## Database parameters
+## Database parameters for table initiation in PostgreSQL
 
 db:
-  url: postgres://postgres@localhost/postgres?sslmode=disable
-  poolsize: 100
-  attempts: 5
-  attemptinterval: 3s
-
+  url: postgres://postgres@localhost/postgres?sslmode=disable - connection to your chosen PostgreSQL instance
+  poolsize: 100 - fixed maximum number of connections to the database (int)
+  attempts: 5 - max number of attempts to reconnect to the database (int)
+  attemptinterval: 3s - interval between connection attempts (Go syntax requires explicit declaration of time units: s for seconds, otherwise the value is recognized as nanoseconds; string)
 
 ## Observer parameters
 
-log:
-  level: debug
-  format: text
-  outputtype: stderr
-  outputparams: ""
-  buffer: 0
-db:
-  url: postgres://postgres@localhost/postgres?sslmode=disable
-  poolsize: 100
-  attempts: 5
-  attemptinterval: 3s
-replicator:
-  addr: 127.0.0.1:5678
-  maxtransportmsg: 1073741824
-  attempts: 2147483647
-  attemptinterval: 10s
-  fastforwardinterval: 250ms
-  batchsize: 2000
-  cachesize: 10000
-  auth:
-    required: true
-    url: https://{access_token_url}
-    login: '{unique_login}'
-    password: '{strong_password}'
-    refreshoffset: 60
-    timeout: 15s
-    insecuretls: false
-  listen: :8888
+log — logging parameters 
+  level: debug — logging level (debug, info)
+  format: text — log output format (json, text)
+  outputtype: stderr — lot output type (stderr, syslog)
+  outputparams: "" — output parameters (depends on outputtype)
+  buffer: 0 — number of regular log events to be buffered (0 - disable)
+db - database parameters 
+  url: postgres://postgres@localhost/postgres?sslmode=disable - connection to your chosen PostgreSQL instance
+  poolsize: 100 - fixed maximum number of connections to the database (int)
+  attempts: 5 - max number of attempts to reconnect to the database (int)
+  attemptinterval: 3s - interval between connection attempts (Go syntax requires explicit declaration of time units: s for seconds, otherwise the value is recognized as nanoseconds; string)
+replicator — Observer node parameters
+  addr: 127.0.0.1:5678 — Address of the trusted Heavy Material Node on Insolar MainNet
+  maxtransportmsg: 1073741824 - maximum message size for Observer to send to and receive from the HMN
+  attempts: 2147483647 - max number of request attempts to the HMN from Observer (int)
+  attemptinterval: 10s — interval between request attempts; used both in error situations and after full sync with the HMN (string)
+  fastforwardinterval: 250ms - interval between requests while catching up with the latest state of  the HMN  (string)
+  batchsize: 2000 — max size of the record batch for the HMN to stream to Observer. Used to balance the RAM load on Observer (uint32)
+  cachesize: 10000 — ??? (int)
+  auth — authentication parameters
+    required: true — binding with the authentication service (mandatory for the current Observer implementation; requires `true` for correct Observer behavior; boolean)
+    url: https://{access_token_url} — authentication service address to obtain an authentication token from (string)
+    login: '{unique_login}' — login for your Observer node (string)
+    password: '{strong_password}' — password for your Observer node (string)
+    refreshoffset: 60 — timespan till the expiration moment within which to obtain a new token (int)
+    timeout: 15s — time to wait for an answer from the authentication service (string)
+    insecuretls: false — indicator of a secure connection to the authentication service and HMN (true — HTTP connection, false — secure connection)
+  listen: :8888 — local address to obtain metrics data in the Prometheus format
 
 
 ## Observer API parameters
 
-listen: :0
-db:
-  url: postgres://postgres@localhost/postgres?sslmode=disable
-  poolsize: 0
-  attempts: 5
-  attemptinterval: 3s
-log:
-  level: debug
-  format: text
-  outputtype: stderr
-  outputparams: ""
-  buffer: 0
+listen: :0 — address of Observer API
+db - database parameters 
+  url: postgres://postgres@localhost/postgres?sslmode=disable - connection to your chosen PostgreSQL instance
+  poolsize: 100 - fixed maximum number of connections to the database (int)
+  attempts: 5 - max number of attempts to reconnect to the database (int)
+  attemptinterval: 3s - interval between connection attempts (Go syntax requires explicit declaration of time units: s for seconds, otherwise the value is recognized as nanoseconds; string)
+log — logging parameters 
+  level: debug — logging level (debug, info)
+  format: text — log output format (json, text)
+  outputtype: stderr — lot output type (stderr, syslog)
+  outputparams: "" — output parameters (depends on outputtype)
+  buffer: 0 — number of regular log events to be buffered (0 - disable)
