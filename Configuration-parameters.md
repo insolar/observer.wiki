@@ -4,7 +4,7 @@ At the step of generating configs, you've created three configuration files at `
 * `observer.yaml` with parameters for your Observer node that collects data from Insolar Platform.
 * `observerapi.yaml` with parameters for your Observer node API that gives you access to the stored data.
 
-Below you can find detailed description of parameters in each of these configuration files.
+Below you can find detailed description of parameters in these configuration files.
 
 ## `migrate.yaml`
 
