@@ -82,10 +82,6 @@ Authentication parameters.
 
 Insolar Observer API parameters.
 
-| Parameter | Data type | Default value | Recommended | Description                                          |
-|-----------|-----------|---------------|-------------|------------------------------------------------------|
-| listen    | string    | :0            |             | Local address of Insolar Observer node API instance. |
-
 ### `db` section
 
 Database parameters.
@@ -108,3 +104,7 @@ Logging parameters.
 | outputtype   | enum      | stderr        |             | Log output type. Available values: `stderr`, `syslog`.                                                           |
 | outputparams | string    | ""            |             | Arbitrary output parameters that depend on `outputtype`. Available values: n/a.                                  |
 | buffer       | int       | 0             |             | Number of regular log events to be buffered. Used only in debugging during the development process. `0`—disable. |
+
+| Parameter | Data type | Default value | Recommended | Description                                          |
+|-----------|-----------|---------------|-------------|------------------------------------------------------|
+| listen    | string    | :0            |             | Local address of Insolar Observer node API instance. |
