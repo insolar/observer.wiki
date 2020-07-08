@@ -60,7 +60,7 @@ Replication service parameters.
 | fastforwardinterval | string    | 250ms          |             | Interval between requests in the fast forward mode—while catching up with the latest state of a trusted Heavy Material Node.                                         |
 | batchsize           | uint32    | 2000           |             | Maximum size of a record batch for a trusted Heavy Material Node to stream to Insolar Observer node. Used to balance the RAM load on Insolar Observer node instance. |
 | cachesize           | int       | 10000          |             | Hot cache for the latest records received from a trusted Heavy Material Node. Used for faster data operation.                                                        |
-| listen           | string       | : :8888          |             | Local address to obtain metrics data from Insolar Observer node. Data is obtained in the Prometheus format.                                                       |
+| listen           | string       | :8888          |             | Local address to obtain metrics data from Insolar Observer node. Data is obtained in the Prometheus format.                                                       |
 
 #### auth subsection
 
