@@ -4,11 +4,11 @@ At the step of generating configs, you've created three configuration files at `
 * `observer.yaml` with parameters for your Observer node that collects data from Insolar Platform.
 * `observerapi.yaml` with parameters for your Observer node API that gives you access to the stored data.
 
-# `migrate.yaml`
+## `migrate.yaml`
 
 Database parameters for table initiation in PostgreSQL. 
 
-## `db` section
+### `db` section
 
 | Parameter       | Data type | Default value                                          | Recommended value | Description                                                                                                                                       |
 |-----------------|-----------|--------------------------------------------------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -17,11 +17,11 @@ Database parameters for table initiation in PostgreSQL.
 | attempts        | int       | 5                                                      |             | Maximum number of attempts to connect to the database.                                                                                            |
 | attemptinterval | string    | 3s                                                     |             | Interval between connection attempts. Go syntax requires explicit declaration of time units, otherwise any int value is recognized as nanosecond. |
 
-# `observer.yaml`
+## `observer.yaml`
 
 Observer node parameters.
 
-## `log` section
+### `log` section
 | Parameter    | Data type | Default value | Recommended | Description                                                                                                      |
 |--------------|-----------|---------------|-------------|------------------------------------------------------------------------------------------------------------------|
 | level        | enum      | debug         |             | Logging level. Available values: `debug`, `info`, `error`, `warning`, `fatal`, `panic`.                          |
@@ -30,7 +30,7 @@ Observer node parameters.
 | outputparams | string    | ""            |             | Arbitrary output parameters that depend on `outputtype`. Available values: n/a.                                  |
 | buffer       | int       | 0             |             | Number of regular log events to be buffered. Used only in debugging during the development process. `0`—disable. |
 
-## `db` section
+### `db` section
 
 | Parameter       | Data type | Default value                                          | Recommended value | Description                                                                                                                                       |
 |-----------------|-----------|--------------------------------------------------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
