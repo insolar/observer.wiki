@@ -12,7 +12,6 @@ Database parameters for table initiation in PostgreSQL.
 
 Database parameters.
 
-
 | Parameter       | Data type | Default value                                          | Recommended value | Description                                                                                                                                       |
 |-----------------|-----------|--------------------------------------------------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
 | url             | string    | postgres://postgres@localhost/postgres?sslmode=disable |             | Connection to your chosen PostgreSQL instance. Format: db_type://user@host/db?sslmode=mode                                                        |
@@ -22,7 +21,7 @@ Database parameters.
 
 ## `observer.yaml`
 
-Observer node parameters.
+Insolar Observer node parameters.
 
 ### `log` section
 
@@ -79,17 +78,33 @@ Authentication parameters.
 
 
 
-## Observer API parameters
+## `observerapi.yaml`
 
-listen: :0 — address of Observer API
-db - database parameters 
-  url: postgres://postgres@localhost/postgres?sslmode=disable - connection to your chosen PostgreSQL instance
-  poolsize: 100 - fixed maximum number of connections to the database (int)
-  attempts: 5 - max number of attempts to reconnect to the database (int)
-  attemptinterval: 3s - interval between connection attempts (Go syntax requires explicit declaration of time units: s for seconds, otherwise the value is recognized as nanoseconds; string)
-log — logging parameters 
-  level: debug — logging level (debug, info)
-  format: text — log output format (json, text)
-  outputtype: stderr — lot output type (stderr, syslog)
-  outputparams: "" — output parameters (depends on outputtype)
-  buffer: 0 — number of regular log events to be buffered (0 - disable)
+Insolar Observer API parameters.
+
+| Parameter | Data type | Default value | Recommended | Description                                          |
+|-----------|-----------|---------------|-------------|------------------------------------------------------|
+| listen    | string    | :0            |             | Local address of Insolar Observer node API instance. |
+
+### `db` section
+
+Database parameters.
+
+| Parameter       | Data type | Default value                                          | Recommended value | Description                                                                                                                                       |
+|-----------------|-----------|--------------------------------------------------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| url             | string    | postgres://postgres@localhost/postgres?sslmode=disable |             | Connection to your chosen PostgreSQL instance. Format: db_type://user@host/db?sslmode=mode                                                        |
+| poolsize        | int       | 100                                                    |             | Maximum number of connections to the database.                                                                                                    |
+| attempts        | int       | 5                                                      |             | Maximum number of attempts to connect to the database.                                                                                            |
+| attemptinterval | string    | 3s                                                     |             | Interval between connection attempts. Go syntax requires explicit declaration of time units, otherwise any int value is recognized as nanosecond. |
+
+### `log` section
+
+Logging parameters.
+
+| Parameter    | Data type | Default value | Recommended | Description                                                                                                      |
+|--------------|-----------|---------------|-------------|------------------------------------------------------------------------------------------------------------------|
+| level        | enum      | debug         |             | Logging level. Available values: `debug`, `info`, `error`, `warning`, `fatal`, `panic`.                          |
+| format       | enum      | text          |             | Log output format. Available values: `json`, `text`.                                                             |
+| outputtype   | enum      | stderr        |             | Log output type. Available values: `stderr`, `syslog`.                                                           |
+| outputparams | string    | ""            |             | Arbitrary output parameters that depend on `outputtype`. Available values: n/a.                                  |
+| buffer       | int       | 0             |             | Number of regular log events to be buffered. Used only in debugging during the development process. `0`—disable. |
