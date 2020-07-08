@@ -60,19 +60,23 @@ Replication service parameters.
 | fastforwardinterval | string    | 250ms          |             | Interval between requests in the fast forward mode—while catching up with the latest state of a trusted Heavy Material Node.                                         |
 | batchsize           | uint32    | 2000           |             | Maximum size of a record batch for a trusted Heavy Material Node to stream to Insolar Observer node. Used to balance the RAM load on Insolar Observer node instance. |
 | cachesize           | int       | 10000          |             | Hot cache for the latest records received from a trusted Heavy Material Node. Used for faster data operation.                                                        |
+| listen           | string       | : :8888          |             | Local address to obtain metrics data from Insolar Observer node. Data is obtained in the Prometheus format.                                                       |
 
 #### auth subsection
 
 Authentication parameters.
 
-    required: true — binding with the authentication service (mandatory for the current Observer implementation; requires `true` for correct Observer behavior; boolean)
-    url: https://{access_token_url} — authentication service address to obtain an authentication token from (string)
-    login: '{unique_login}' — login for your Observer node (string)
-    password: '{strong_password}' — password for your Observer node (string)
-    refreshoffset: 60 — timespan till the expiration moment within which to obtain a new token (int)
-    timeout: 15s — time to wait for an answer from the authentication service (string)
-    insecuretls: false — indicator of a secure connection to the authentication service and HMN (true — HTTP connection, false — secure connection)
-  listen: :8888 — local address to obtain metrics data in the Prometheus format
+| Parameter     | Data type | Default value              | Recommended                         | Description                                                                                                                                                                                                            |
+|---------------|-----------|----------------------------|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| required      | boolean   | true                       |                                     | Binding of Insolar Observer node to an external Insolar authentication service. Such type of service is mandatory for in current Observer implementation. The parameter requires `true` for correct Observer behavior. |
+| url           | string    | https://{access_token_url} | Actual Insolar Platform API address | Insolar authentication service address to auto-obtain an authentication token from. For the actual address, contact Insolar Team as described in the repo readme.                                                      |
+| login         | string    | '{unique_login}'           | Your actual login                   | Login for your Insolar Observer node instance. For the registration process, contact Insolar Team as described in the repo readme.                                                                                     |
+| password      | string    | '{strong_password}'        | Your actual password                | Password for your Insolar Observer node instance. For the registration process, contact Insolar Team as described in the repo readme.                                                                                  |
+| refreshoffset | int       | 60                         |                                     | Timespan in seconds till the token expiration moment. A new token is obtained within this timespan. Ensures a new one is obtained before the current one expires.                                                      |
+| timeout       | string    | 15s                        |                                     | Time to wait for an answer from an Insolar authentication service.                                                                                                                                                     |
+| insecuretls   | boolean   | false                      | false                               | Indicator of a secure connection to an Insolar authentication service and a trusted Heavy Material Node. Available values: `true`—HTTP connection, `false`—secure connection.                                          |
+  
+
 
 
 ## Observer API parameters
