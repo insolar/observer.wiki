@@ -10,7 +10,7 @@ Database parameters for table initiation in PostgreSQL.
 
 ## `db` section
 
-| Parameter       | Data type | Default value                                          | Recommended | Description                                                                                                                                       |
+| Parameter       | Data type | Default value                                          | Recommended value | Description                                                                                                                                       |
 |-----------------|-----------|--------------------------------------------------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
 | url             | string    | postgres://postgres@localhost/postgres?sslmode=disable |             | Connection to your chosen PostgreSQL instance. Format: db_type://user@host/db?sslmode=mode                                                        |
 | poolsize        | int       | 100                                                    |             | Maximum number of connections to the database.                                                                                                    |
