@@ -10,6 +10,9 @@ Database parameters for table initiation in PostgreSQL.
 
 ### `db` section
 
+Database parameters.
+
+
 | Parameter       | Data type | Default value                                          | Recommended value | Description                                                                                                                                       |
 |-----------------|-----------|--------------------------------------------------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
 | url             | string    | postgres://postgres@localhost/postgres?sslmode=disable |             | Connection to your chosen PostgreSQL instance. Format: db_type://user@host/db?sslmode=mode                                                        |
@@ -22,7 +25,9 @@ Database parameters for table initiation in PostgreSQL.
 Observer node parameters.
 
 ### `log` section
-Logging paramaters.
+
+Logging parameters.
+
 | Parameter    | Data type | Default value | Recommended | Description                                                                                                      |
 |--------------|-----------|---------------|-------------|------------------------------------------------------------------------------------------------------------------|
 | level        | enum      | debug         |             | Logging level. Available values: `debug`, `info`, `error`, `warning`, `fatal`, `panic`.                          |
@@ -33,6 +38,8 @@ Logging paramaters.
 
 ### `db` section
 
+Database parameters.
+
 | Parameter       | Data type | Default value                                          | Recommended value | Description                                                                                                                                       |
 |-----------------|-----------|--------------------------------------------------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
 | url             | string    | postgres://postgres@localhost/postgres?sslmode=disable |             | Connection to your chosen PostgreSQL instance. Format: db_type://user@host/db?sslmode=mode                                                        |
@@ -40,15 +47,24 @@ Logging paramaters.
 | attempts        | int       | 5                                                      |             | Maximum number of attempts to connect to the database.                                                                                            |
 | attemptinterval | string    | 3s                                                     |             | Interval between connection attempts. Go syntax requires explicit declaration of time units, otherwise any int value is recognized as nanosecond. |
 
-### replicator — Observer node parameters
-  addr: 127.0.0.1:5678 — address of the trusted Heavy Material Node on Insolar MainNet (string)
-  maxtransportmsg: 1073741824 - maximum message size for Observer to send to and receive from the HMN (int)
-  attempts: 2147483647 - max number of request attempts to the HMN from Observer (int)
-  attemptinterval: 10s — interval between request attempts in the regular mode == after full sync with the HMN, usually equal to one pulse (string)
-  fastforwardinterval: 250ms - interval between requests in the fast forward mode while catching up with the latest state of  the HMN  (string)
-  batchsize: 2000 — max size of a record batch for the HMN to stream to Observer. Used to balance the RAM load on Observer (uint32)
-  cachesize: 10000 — hot cache for the latest records received from the HME for faster data operation (int)
-  auth — authentication parameters
+### replicator section
+
+Replication service parameters.
+
+| Parameter           | Data type | Default value  | Recommended | Description                                                                                                                                                          |
+|---------------------|-----------|----------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| addr                | string    | 127.0.0.1:5678 |  Actual Insolar Platform address | Address of a trusted Heavy Material Node on Insolar Platform. For the actual address, contact Insolar Team as described in the repo readme.                                                                                                       |
+| maxtransportmsg     | int       | 1073741824     |             | Maximum message size for Insolar Observer node to send to and receive from a trusted Heavy Material Node run on Insolar Platform.                                    |
+| attempts            | int       | 2147483647     |             | Maximum number of request attempts from Insolar Observer node to a trusted Heavy Material Node.                                                                      |
+| attemptinterval     | string    | 10s            |             | Interval between requests in the regular mode—after a full sync with a trusted Heavy Material Node. Usually equal to one pulse, which is currently 10s.              |
+| fastforwardinterval | string    | 250ms          |             | Interval between requests in the fast forward mode—while catching up with the latest state of a trusted Heavy Material Node.                                         |
+| batchsize           | uint32    | 2000           |             | Maximum size of a record batch for a trusted Heavy Material Node to stream to Insolar Observer node. Used to balance the RAM load on Insolar Observer node instance. |
+| cachesize           | int       | 10000          |             | Hot cache for the latest records received from a trusted Heavy Material Node. Used for faster data operation.                                                        |
+
+#### auth subsection
+
+Authentication parameters.
+
     required: true — binding with the authentication service (mandatory for the current Observer implementation; requires `true` for correct Observer behavior; boolean)
     url: https://{access_token_url} — authentication service address to obtain an authentication token from (string)
     login: '{unique_login}' — login for your Observer node (string)
