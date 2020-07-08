@@ -22,6 +22,7 @@ Database parameters for table initiation in PostgreSQL.
 Observer node parameters.
 
 ### `log` section
+Logging paramaters.
 | Parameter    | Data type | Default value | Recommended | Description                                                                                                      |
 |--------------|-----------|---------------|-------------|------------------------------------------------------------------------------------------------------------------|
 | level        | enum      | debug         |             | Logging level. Available values: `debug`, `info`, `error`, `warning`, `fatal`, `panic`.                          |
@@ -38,7 +39,8 @@ Observer node parameters.
 | poolsize        | int       | 100                                                    |             | Maximum number of connections to the database.                                                                                                    |
 | attempts        | int       | 5                                                      |             | Maximum number of attempts to connect to the database.                                                                                            |
 | attemptinterval | string    | 3s                                                     |             | Interval between connection attempts. Go syntax requires explicit declaration of time units, otherwise any int value is recognized as nanosecond. |
-replicator — Observer node parameters
+
+### replicator — Observer node parameters
   addr: 127.0.0.1:5678 — address of the trusted Heavy Material Node on Insolar MainNet (string)
   maxtransportmsg: 1073741824 - maximum message size for Observer to send to and receive from the HMN (int)
   attempts: 2147483647 - max number of request attempts to the HMN from Observer (int)
