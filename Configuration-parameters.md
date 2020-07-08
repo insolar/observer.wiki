@@ -21,12 +21,14 @@ Database parameters for table initiation in PostgreSQL.
 
 Observer node parameters.
 
-## `log` section—logging parameters 
-  level: debug — logging level (debug, info, error, warning, fatal, panic)
-  format: text — log output format (json, text)
-  outputtype: stderr — lot output type (stderr, syslog)
-  outputparams: "" — output parameters (depends on outputtype)
-  buffer: 0 — number of regular log events to be buffered (0 - disable)
+## `log` section
+| Parameter    | Data type | Default value | Recommended | Description                                                                                                      |
+|--------------|-----------|---------------|-------------|------------------------------------------------------------------------------------------------------------------|
+| level        | enum      | debug         |             | Logging level. Available values: `debug`, `info`, `error`, `warning`, `fatal`, `panic`.                          |
+| format       | enum      | text          |             | Log output format. Available values: `json`, `text`.                                                             |
+| outputtype   | enum      | stderr        |             | Log output type. Available values: `stderr`, `syslog`.                                                           |
+| outputparams | string    | ""            |             | Arbitrary output parameters that depend on `outputtype`. Available values: n/a.                                  |
+| buffer       | int       | 0             |             | Number of regular log events to be buffered. Used only in debugging during the development process. `0`—disable. |
 
 ## `db` section
 
