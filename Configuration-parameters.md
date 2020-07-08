@@ -1,16 +1,21 @@
-At the step of generating configs, you created three configuration files for your Observer:
+At the step of generating configs, you've created three configuration files for your Observer node:
 
-* `migrate.yaml` with database parameters for a PostgreSQL instance that you're using to store data from Insolar Platform.
-* `observer.yaml` with parameters for your Observer node.
-* `observerapi.yaml` with parameters for your Observer node API.
+* `migrate.yaml` with database parameters for a PostgreSQL instance you're using to store data obtained from Insolar Platform.
+* `observer.yaml` with parameters for your Observer node that collects data from Insolar Platform.
+* `observerapi.yaml` with parameters for your Observer node API that gives you access to the stored data.
 
-## Database parameters for table initiation in PostgreSQL
+# `migrate.yaml`
 
-db:
-  url: db_type://user@host/db?sslmode=disable - connection to your chosen PostgreSQL instance
-  poolsize: 100 - fixed maximum number of connections to the database (int)
-  attempts: 5 - max number of attempts to reconnect to the database (int)
-  attemptinterval: 3s - interval between connection attempts (Go syntax requires explicit declaration of time units: s for seconds, otherwise the value is recognized as nanoseconds; string)
+Database parameters for table initiation in PostgreSQL. 
+
+## `db` section
+
+| Parameter       | Data type | Default value                                          | Recommended | Description                                                                                                                                       |
+|-----------------|-----------|--------------------------------------------------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| url             | string    | postgres://postgres@localhost/postgres?sslmode=disable |             | Connection to your chosen PostgreSQL instance. Format: db_type://user@host/db?sslmode=mode                                                        |
+| poolsize        | int       | 100                                                    |             | Maximum number of connections to the database.                                                                                                    |
+| attempts        | int       | 5                                                      |             | Maximum number of attempts to connect to the database.                                                                                            |
+| attemptinterval | string    | 3s                                                     |             | Interval between connection attempts. Go syntax requires explicit declaration of time units, otherwise any int value is recognized as nanosecond. |
 
 ## Observer parameters
 
@@ -22,7 +27,7 @@ log — logging parameters
   buffer: 0 — number of regular log events to be buffered (0 - disable)
 db - database parameters 
   url: postgres://postgres@localhost/postgres?sslmode=disable - connection to your chosen PostgreSQL instance
-  poolsize: 100 - fixed maximum number of connections to the database (int)
+  poolsize: 100 - maximum number of connections to the database (int)
   attempts: 5 - max number of attempts to reconnect to the database (int)
   attemptinterval: 3s - interval between connection attempts (Go syntax requires explicit declaration of time units: s for seconds, otherwise the value is recognized as nanoseconds; string)
 replicator — Observer node parameters
