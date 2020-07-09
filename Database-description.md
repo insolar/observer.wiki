@@ -12,7 +12,7 @@ A member can also transfer funds within Insolar MainNet or TestNet. A transfer i
 
 `Saga` is a type of request with with a guaranteed order of execution: if request #1 initiates a request #2 (a `Saga`) to another object, then request #2 is executed only after the request #1 has been completed. 
 
-`Pulse` ensures causality in a distributed system, serves as a time sync tool and source of randomness.
+`Pulse` ensures causality in a distributed system and serves as a time sync tool and source of randomness.
 
 Below you can see description of each table and fields in it.
 
