@@ -1,4 +1,4 @@
-Throughout the description, we use specific terms such as `object`, `MainNet`, `pulse`. It seems appropriate to explain what some of them mean and how they relate to others.
+Throughout the description, we use specific terms such as `object`, `MainNet`, `pulse`. It seems appropriate to explain what some of them mean and how they relate to other.
 
 While Insolar is a platform, Insolar MainNet is an instance of this platform that contains tested and well-implemented features. Insolar TestNet, another instance of Insolar Platform, has some experimental new features and is meant for save testing of the Platform.
 
