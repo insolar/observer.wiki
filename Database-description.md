@@ -2,17 +2,19 @@ Throughout the description, we use specific terms such as `object`, `MainNet`, `
 
 While Insolar is a platform, Insolar MainNet is an instance of this platform that contains tested and well-implemented features. Insolar TestNet, another instance of Insolar Platform, has some experimental new features and is meant for save testing of the Platform.
 
-Insolar primarily operates through smart contracts. An object is an instance of a smart contract and is created for a specific purpose: to create a member, to register a wallet, to transfer funds from one member to another and so on. 
+Insolar primarily operates through smart contracts. An `object` is an instance of a smart contract and serves a specific purpose: create a member, register a wallet, transfer funds from one member to another and so on. 
 
-Wallet belongs to Member, Current Account and Deposit Accounts all belong to Wallet.
+A `wallet` belongs to a `member`. A current account and multiple `deposit` accounts all belong to a wallet.
 
-A member can have several deposit accounts where said member migrates INS (ERC-20 Ethereum tokens) to with the intention to exchange them to XNS. The migrated XNS are released gradually during the vesting period.
+A deposit account is used for swapping INS (ERC-20 Ethereum tokens) to XNS—this process is called "migration". The `migrated` XNS are released gradually during a specific `vesting` period.
 
-A member can also transfer funds within Insolar MainNet or TestNet. A transfer request is sent to wrapped into a transaction and causes a 
+A member can also transfer funds within Insolar MainNet or TestNet. A transfer is wrapped into a `request` that is processed by an object. When the processing is done, a `result` for this request is returned.
+
+`Saga` is a type of request with with a guaranteed order of execution: if request #1 initiates a request #2 (a `Saga`) to another object, then request #2 is executed only after the request #1 has been completed. 
 
 `Pulse` ensures causality in a distributed system, serves as a time sync tool and source of randomness.
 
-`Saga` is a type of request with with a guaranteed order of execution: if request #1 initiates a request #2 (a `Saga`) to another object, then request #2 is executed only after the request #1 has been completed. 
+Below you can see description of each table and fields in it.
 
 ## Table `deposits`
 
