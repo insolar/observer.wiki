@@ -4,7 +4,7 @@ Throughout the description, we use specific terms such as `object`, `MainNet`, `
 
 While Insolar is a platform, Insolar MainNet is an instance of this platform that contains tested and well-implemented features. Insolar TestNet, another instance of Insolar Platform, has some experimental new features and is meant for safe testing of the Platform.
 
-Insolar primarily operates through smart contracts. An `object` is an instance of a smart contract and serves a specific purpose: create a member, register a wallet, transfer funds from one member to another and so on. 
+Insolar primarily operates through smart contracts. An `object` is an instance of a smart contract and serves a specific purpose: create a member, register a wallet, transfer funds from one wallet to another and so on. 
 
 A `wallet` belongs to a `member`. A current account and multiple `deposit` accounts all belong to a wallet.
 
