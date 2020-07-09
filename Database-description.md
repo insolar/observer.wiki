@@ -1,13 +1,13 @@
 ## Table `deposits`
 
-Table `deposits` holds data on all existing deposit accounts that belong to `members`-users of Insolar MainNet. A deposit account is a member's account used for swapping INS to XNS. A member can have multiple deposit accounts.
+Table `deposits` holds data on all existing deposit accounts that belong to `members`- Insolar Wallet’s holders on Insolar MainNet. A deposit account is a member's account used for swapping INS to XNS. A member can have multiple deposit accounts.
 
 | Field             | Data type      | Default value | Mandatory | Constraint | Description                                                                                                                                              |
 |-------------------|----------------|---------------|-----------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | deposit_ref       | bytea          |               | Yes       | Primary key       | MainNet reference to the deposit object.                                                                                                                  |
 | status            | deposit_status |               | Yes       |       | Status of the deposit (`created` for successful deposit creation, `confirmed` for successful deposit confirmation).                                                                                                                   |
 | eth_hash          | varchar(256)   |               | Yes       |       | Hash of the migration transaction on Ethereum.                                                                                                            |
-| member_ref        | bytea          |               | No        |       | MainNet reference to the member (wallet's holder) object.                                                                                                                   |
+| member_ref        | bytea          |               | No        |       | MainNet reference to the member (Insolar Wallet's holder) object.                                                                                                                   |
 | transfer_date     | bigint         |               | No        |       | Deposit creation time in Unix format.                                                                                                                     |
 | hold_release_date | bigint         | 0             | Yes       |       | Releasing funds time in Unix format (full release).                                                                                                                      |
 | amount            | varchar(256)   |               | Yes       |       | Total XNS amount. Applied while counting up released and on-hold funds, in combination with 'balance' and the current time.                              |
@@ -29,13 +29,13 @@ Table holds database migration schema history and is used only in maintenance of
 
 ## Table members
 
-Table holds details on members—users of Insolar MainNet. Members can create accounts (deposit, current), so the `members` table has a direct connection with the `deposits` table.
+Table holds details on members—Insolar Wallet’s holders on Insolar MainNet. Members can create accounts (deposit, current), so the `members` table has a direct connection with the `deposits` table.
 
 | Field             | Data type     | Default value | Mandatory | Constraint | Description                                                                                                                                                                                                                                                                                       |
 |-------------------|---------------|---------------|-----------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | member_ref        | bytea         |               | Yes       | Primary key       | MainNet reference to the member object                                                                                                                                                                                                                                                            |
 | balance           | varchar(256)  |               | No        | Unique       | Balance of the XNS account                                                                                                                                                                                                                                                                        |
-| migration_address | varchar(256)  |               | No        |        | Migration address on Ethereum in the form of an Ethereum public key hash. Used for migrating INS onto Insolar and exchanging INS to XNS (1:10). When sending to the address an N number of INS, Insolar Platform creates a new deposit account in the user's wallet and transfers N*10 XNS to it. |
+| migration_address | varchar(256)  |               | No        |        | Migration address on Ethereum in the form of an Ethereum public key hash. Used for migrating INS onto Insolar and exchanging INS to XNS (1:10). When sending to the address an N number of INS, Insolar MainNet creates a new deposit account in the user's Insolar Wallet and transfers N*10 XNS to it. |
 | status            | varchar(256)  |               | No        |        | Auxiliary field.                                                                                                                                                                                                                                                                                  |
 | wallet_ref        | bytea         |               | No        |        | MainNet reference to the member's Insolar Wallet object.                                                                                                                                                                                                                                          |
 | account_state     | bytea         |               | Yes       |        | Latest account state.                                                                                                                                                                                                                                                         |
@@ -56,6 +56,8 @@ Table contains migration addresses. When creating a member, an unused address (`
 
 ## Table pulses
 
+Table holds data on existing pulses. `Pulse` ensures causality in a distributed system, serves as a time sync tool and source of randomness.
+
 | Field      | Data type    | Default value | Mandatory | Constraint | Description                     |
 |------------|--------------|---------------|-----------|------------|---------------------------------|
 | pulse      | bigint       |               | Yes       | Primary key | Pulse number.                   |
@@ -66,17 +68,17 @@ Table contains migration addresses. When creating a member, an unused address (`
 
 ## Table raw_requests
 
-Table contains raw request data stored on the HME.
+Table holds data on requests stored on a trusted Heavy Material Node.
 
 | Field        | Data type    | Default value | Mandatory | Constraint | Description                                         |
 |--------------|--------------|---------------|-----------|------------|-----------------------------------------------------|
-| request_id   | varchar(256) |               | Yes       | Primary key | Reference to the request to Insolar.                |
-| reason_id    | varchar(256) |               | Yes       |   |Reference to the object that initiated the request. |
-| request_body | bytea        |               | Yes       |   |Encrypted body of the request.                      |
+| request_id   | varchar(256) |               | Yes       | Primary key | Reference to the request to Insolar MainNet.                |
+| reason_id    | varchar(256) |               | Yes       |   | Reference to the object that initiated the request. |
+| request_body | bytea        |               | Yes       |   | Encrypted body of the request.                      |
 
 ## Table raw_results
 
-Table contains raw result data (for the requests) stored on the HME.
+Table holds data on results for the corresponding requests stored on a trusted Heavy Material Node.
 
 | Field       | Data type    | Default value | Mandatory | Constraint | Description                                           |
 |-------------|--------------|---------------|-----------|------------|-------------------------------------------------------|
@@ -96,13 +98,15 @@ Table contains cached time-related data (record activate, amends and deactivates
 
 ## Table simple_transactions
 
+Table holds data on existing transactions executed on Insolar MainNet. `Pulse` ensures causality in a distributed system, serves as a time sync tool and source of randomness. `Saga` is a type of request with with a guaranteed order of execution: if request #1 initiates a request #2 (a `Saga`) to another object, then request #2 is executed only after the request #1 has been completed. 
+
 | Field               | Data type        | Default value | Mandatory | Constraint | Description                                                                                                                                                   |
 |---------------------|------------------|---------------|-----------|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | id                  | bigserial        |               | Yes       | Primary key | Indexing ID.                                                                                                                                    |
 | tx_id               | bytea            |               | Yes       | Unique | MainNet reference to the transaction.                                                                                                                         |
 | status_registered   | boolean          |               | No        | | Transaction registration status.                                                                                              |
 | type                | transaction_type |               | No        | | Transaction type (`unknown`, `transfer`, `migration`, `release`).                                                                                             |
-| pulse_record        | bigint[]         |               | No        | Unique | Array of data for transaction index that is built using two elements from the array. This transaction index is built if Saga result hasn't been received yet. |
+| pulse_record        | bigint[]         |               | No        | Unique | Array of data for transaction index that is built using two elements from the array. This transaction index is built if SAGA result hasn't been received yet. |
 | member_from_ref     | bytea            |               | No        |   | MainNet reference to the sender.                                                                                                                              |
 | member_to_ref       | bytea            |               | No        |   | MainNet reference to the receiver.                                                                                                                            |
 | deposit_to_ref      | bytea            |               | No        |   | MainNet reference to the deposit funds are sent to.                                                                                                           |
