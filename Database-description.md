@@ -1,3 +1,13 @@
+Throughout the description, we use specific terms such as `object`, `MainNet`, `pulse`. It seems suitable to explain what some means and how they relate to others.
+
+While Insolar is a platform, Insolar MainNet is an instance of this platform that contains tested and well-implemented features. Insolar TestNet, another instance of Insolar Platform, has some experimental new features and is meant for save testing of the Platform.
+
+Insolar primarily operates through smart contracts. An object is an instance of a smart contract and is created for a specific purpose: to create a member, to register a wallet, to transfer funds from one member to another and so on. 
+
+A member can have several deposit accounts where said member migrates INS (ERC-20 Ethereum tokens) to with the intention to exchange them to XNS 1:10. The migrated XNS are released gradually during the vesting period (3 years).
+
+A member can also transfer funds within Insolar MainNet or TestNet. A transfer request is sent to wrapped into a transaction and causes a 
+
 ## Table `deposits`
 
 Table `deposits` holds data on all existing deposit accounts that belong to `members`- Insolar Wallet’s holders on Insolar MainNet. A deposit account is a member's account used for swapping INS to XNS. A member can have multiple deposit accounts.
