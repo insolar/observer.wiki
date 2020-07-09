@@ -1,4 +1,4 @@
-Here are Insolar Observer metrics available to the users:
+The full list of Insolar Observer node metrics available to the users:
 
 | Name                                             | Type    | Description                                                                                                                                                                                  |
 |--------------------------------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
