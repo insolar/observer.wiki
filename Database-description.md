@@ -68,7 +68,7 @@ Table holds details on members—Insolar Wallet’s holders on Insolar MainNet. 
 
 ## Table `migration_addresses`
 
-Table holds migration addresses—Ethereum addresses for swapping INS (ERC-20) to XNS (Insolar coin).
+Table holds data on migration addresses—Ethereum addresses for swapping INS (ERC-20) to XNS (Insolar coin).
 
 | Field     | Data type    | Default value | Mandatory | Description                                               |
 |-----------|--------------|---------------|-----------|-----------------------------------------------------------|
