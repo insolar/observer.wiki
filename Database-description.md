@@ -1,6 +1,6 @@
-## Table deposits
+## Table `deposits`
 
-Table contains MainNet deposit details, including user account deposits.
+Table `deposits` holds data on all existing deposit accounts that belong to `members`-users of Insolar MainNet. A deposit account is a member's account used for swapping INS to XNS. A member can have multiple deposit accounts.
 
 | Field             | Data type      | Default value | Mandatory | Constraint | Description                                                                                                                                              |
 |-------------------|----------------|---------------|-----------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -19,7 +19,7 @@ Table contains MainNet deposit details, including user account deposits.
 
 ## Table gopg_migrations
 
-Table contains database migration schema history.
+Table holds database migration schema history and is used only in maintenance of Insolar Observer node.
 
 | Field      | Data type | Default value | Mandatory | Constraint |Description    |
 |------------|-----------|---------------|-----------|------------|----------------|
@@ -29,7 +29,7 @@ Table contains database migration schema history.
 
 ## Table members
 
-Table contains member details.
+Table holds details on members—users of Insolar MainNet. Members can create accounts (deposit, current), so the `members` table has a direct connection with the `deposits` table.
 
 | Field             | Data type     | Default value | Mandatory | Constraint | Description                                                                                                                                                                                                                                                                                       |
 |-------------------|---------------|---------------|-----------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
