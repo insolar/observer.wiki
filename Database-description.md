@@ -70,12 +70,12 @@ Table holds details on members—Insolar Wallet’s holders on Insolar MainNet. 
 
 Table holds migration addresses—Ethereum addresses for swapping INS (ERC-20) to XNS (Insolar coin).
 
-| Field     | Data type    | Default value | Mandatory | Constraint | Description                                               |
+| Field     | Data type    | Default value | Mandatory | Description                                               |
 |-----------|--------------|---------------|-----------|-----------------------------------------------------------|
-| id        | bigint       |               | No        | | Indexing ID.                                              |
-| addr      | varchar(256) |               | No        | | Migration address. Value of this field is assigned to a `migration_address` of a member when said member is created.                                   |
-| timestamp | bigint       |               | No        | | Time the address was assigned to the member. Unix format.            |
-| wasted    | boolean      |               | No        | | Address assignment marker.  Value of field changes `1` an unused `addr` has been assigned, `0` otherwise. |
+| id        | bigint       |               | No        | Indexing ID.                                              |
+| addr      | varchar(256) |               | No        | Migration address. Value of this field is assigned to a `migration_address` of a member when said member is created.                                   |
+| timestamp | bigint       |               | No        | Time the address was assigned to the member. Unix format.            |
+| wasted    | boolean      |               | No        | Address assignment marker.  Value of field changes `1` an unused `addr` has been assigned, `0` otherwise. |
 
 
 ## Table `pulses`
