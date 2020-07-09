@@ -2,7 +2,7 @@
 
 Throughout the description, we use specific terms such as `object`, `MainNet`, `pulse`. It seems appropriate to explain what some of them mean and how they relate to other.
 
-While Insolar is a platform, Insolar MainNet is an instance of this platform that contains tested and well-implemented features. Insolar TestNet, another instance of Insolar Platform, has some experimental new features and is meant for save testing of the Platform.
+While Insolar is a platform, Insolar MainNet is an instance of this platform that contains tested and well-implemented features. Insolar TestNet, another instance of Insolar Platform, has some experimental new features and is meant for safe testing of the Platform.
 
 Insolar primarily operates through smart contracts. An `object` is an instance of a smart contract and serves a specific purpose: create a member, register a wallet, transfer funds from one member to another and so on. 
 
