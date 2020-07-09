@@ -1,4 +1,6 @@
-Below you can find the full list of Insolar Observer node metrics available to the users:
+Below you can find the full list of Insolar Observer node metrics available to the users.
+
+Most of these metrics are used by the [Grafana dashboard with the right Prometheus config](https://github.com/insolar/observer/blob/master/README.md#markdown-header-deploy-the-monitoring-system).
 
 | Name                                             | Type    | Description                                                                                                                                                                                  |
 |--------------------------------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
