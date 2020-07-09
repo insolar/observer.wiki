@@ -18,7 +18,7 @@ A member can also transfer funds within Insolar MainNet or TestNet. A transfer i
 
 # Table description
 
-Below you can see description of each table and fields in it.
+Below you can find description of each table and fields in it.
 
 ## Table `deposits`
 
