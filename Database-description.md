@@ -4,19 +4,27 @@ While Insolar is a platform, Insolar MainNet is an instance of this platform tha
 
 Insolar primarily operates through smart contracts. An object is an instance of a smart contract and is created for a specific purpose: to create a member, to register a wallet, to transfer funds from one member to another and so on. 
 
-A member can have several deposit accounts where said member migrates INS (ERC-20 Ethereum tokens) to with the intention to exchange them to XNS 1:10. The migrated XNS are released gradually during the vesting period (3 years).
+Wallet belongs to Member, Current Account and Deposit Accounts all belong to Wallet.
+
+A member can have several deposit accounts where said member migrates INS (ERC-20 Ethereum tokens) to with the intention to exchange them to XNS. The migrated XNS are released gradually during the vesting period.
 
 A member can also transfer funds within Insolar MainNet or TestNet. A transfer request is sent to wrapped into a transaction and causes a 
+
+`Pulse` ensures causality in a distributed system, serves as a time sync tool and source of randomness.
+
+`Saga` is a type of request with with a guaranteed order of execution: if request #1 initiates a request #2 (a `Saga`) to another object, then request #2 is executed only after the request #1 has been completed. 
 
 ## Table `deposits`
 
 Table `deposits` holds data on all existing deposit accounts that belong to `members`- Insolar Wallet’s holders on Insolar MainNet. A deposit account is a member's account used for swapping INS to XNS. A member can have multiple deposit accounts.
 
+Most of the tables are used by the read-only API.
+
 | Field             | Data type      | Default value | Mandatory | Constraint | Description                                                                                                                                              |
 |-------------------|----------------|---------------|-----------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | deposit_ref       | bytea          |               | Yes       | Primary key       | Reference to the deposit object.                                                                                                                  |
 | status            | deposit_status |               | Yes       |       | Status of the deposit (`created` for successful deposit creation, `confirmed` for successful deposit confirmation).                                                                                                                   |
-| eth_hash          | varchar(256)   |               | Yes       |       | Hash of the migration transaction on Ethereum. Swapping INS ERC-20 tokens to XNS on Insolar requires sending a transaction to a specific Ethereum smart contract commanding it to "migrate"—send Insolar information to put XNS in a specific member's Insolar Wallet in the 1:10 exchange ratio (1 INS for 10 XNS).                                                                                                           |
+| eth_hash          | varchar(256)   |               | Yes       |       | Hash of the migration transaction on Ethereum. Swapping INS ERC-20 tokens to XNS on Insolar requires sending a transaction to a specific Ethereum smart contract commanding it to "migrate"—send Insolar information to put XNS in a specific member's Insolar Wallet.                                                                                                           |
 | member_ref        | bytea          |               | No        |       | Reference to the member (Insolar Wallet's holder) object.                                                                                                                   |
 | transfer_date     | bigint         |               | No        |       | Deposit creation time in Unix format.                                                                                                                     |
 | hold_release_date | bigint         | 0             | Yes       |       | Releasing funds time in Unix format (full release).                                                                                                                      |
@@ -45,28 +53,28 @@ Table holds details on members—Insolar Wallet’s holders on Insolar MainNet. 
 |-------------------|---------------|---------------|-----------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | member_ref        | bytea         |               | Yes       | Primary key       | Reference to the Insolar MainNet member object                                                                                                                                                                                                                                                            |
 | balance           | varchar(256)  |               | No        | Unique       | Balance of the XNS account                                                                                                                                                                                                                                                                        |
-| migration_address | varchar(256)  |               | No        |        | Migration address on Ethereum in the form of an Ethereum public key hash. Used for migrating INS onto Insolar and exchanging INS to XNS (1:10). When sending to the address an N number of INS, Insolar MainNet creates a new deposit account in the user's Insolar Wallet and transfers N*10 XNS to it. |
-| status            | varchar(256)  |               | No        |        | Servicing field.                                                                                                                                                                                                                                                                                  |
+| migration_address | varchar(256)  |               | No        |        | Migration address on Ethereum in the form of an Ethereum public key hash. Used for migrating INS onto Insolar and exchanging INS to XNS. You can read more about vesting in [Coin swap](https://xns.insolar.io/coin-swap/)|
+| status            | varchar(256)  |               | No        |        | Status of the member: `internal` for genesis objects and `success` for non-genesis objects.                                                                                                                                                                                                                                                                                  |
 | wallet_ref        | bytea         |               | No        |        | Reference to the member's Insolar Wallet object.                                                                                                                                                                                                                                          |
-| account_state     | bytea         |               | Yes       |        | Latest account state.                                                                                                                                                                                                                                                         |
-| account_ref       | bytea         |               | No        |        | Reference to the member's account object.                                                                                                                                                                                                                                                |
-| public_key        | varchar(1024) |               | No          | Unique       | Member's public key on the MainNet.                                                                                                                                                                                                                                                             |
+| account_state     | bytea         |               | Yes       |        | Reference to a record that contains the latest state of the current account.                                                                                                                                                                                                                                                         |
+| account_ref       | bytea         |               | No        |        | Reference to the member's current account object.                                                                                                                                                                                                                                                |
+| public_key        | varchar(1024) |               | No          | Unique       | User's public key that identifies a user upon creation of a member object on Insolar MainNet and is used in the API to authenticate incoming requests from the user.                                                                                                                                                                                                                                                            |
 
 ## Table `migration_addresses`
 
 Table holds migration addresses—Ethereum addresses for swapping INS (ERC-20) to XNS (Insolar coin).
 
-| Field     | Data type    | Default value | Mandatory | Description                                               |
+| Field     | Data type    | Default value | Mandatory | Constraint | Description                                               |
 |-----------|--------------|---------------|-----------|-----------------------------------------------------------|
-| id        | bigint       |               | No        | Indexing ID.                                              |
-| addr      | varchar(256) |               | No        | Migration address. Value of this field is assigned to a `migration_address` of a member when said member is created.                                   |
-| timestamp | bigint       |               | No        | Time the address was assigned to the member. Unix format.            |
-| wasted    | boolean      |               | No        | Address assignment marker.  Value of field changes `1` an unused `addr` has been assigned, `0` otherwise. |
+| id        | bigint       |               | No        | | Indexing ID.                                              |
+| addr      | varchar(256) |               | No        | | Migration address. Value of this field is assigned to a `migration_address` of a member when said member is created.                                   |
+| timestamp | bigint       |               | No        | | Time the address was assigned to the member. Unix format.            |
+| wasted    | boolean      |               | No        | | Address assignment marker.  Value of field changes `1` an unused `addr` has been assigned, `0` otherwise. |
 
 
 ## Table `pulses`
 
-Table holds data on existing pulses. `Pulse` ensures causality in a distributed system, serves as a time sync tool and source of randomness.
+Table holds data on existing pulses. 
 
 | Field      | Data type    | Default value | Mandatory | Constraint | Description                     |
 |------------|--------------|---------------|-----------|------------|---------------------------------|
@@ -78,37 +86,37 @@ Table holds data on existing pulses. `Pulse` ensures causality in a distributed 
 
 ## Table `raw_requests`
 
-Table holds data on raw requests stored on a Heavy Material Node. A raw request is a serialized inter-smart-contract/API call. Table has a direct connection with the `raw_side_effects` table.
+Table holds data on raw requests stored on a Heavy Material Node. A raw request is a serialized inter-smart-contract/API call. Table has a direct connection with the `raw_results` and `raw_side_effects` tables via the `request_id` field. 
 
 | Field        | Data type    | Default value | Mandatory | Constraint | Description                                         |
 |--------------|--------------|---------------|-----------|------------|-----------------------------------------------------|
-| request_id   | varchar(256) |               | Yes       | Primary key | Reference to the request to Insolar MainNet.                |
+| request_id   | varchar(256) |               | Yes       | Primary key | Reference to the request on Insolar MainNet.                |
 | reason_id    | varchar(256) |               | Yes       |   | Reference to the request that initiated the request. |
-| request_body | bytea        |               | Yes       |   | Encrypted body of the request.                      |
+| request_body | bytea        |               | Yes       |   | Serialized body of the request.                      |
 
-## Table `raw_results
+## Table `raw_results`
 
-Table holds data on raw results for the corresponding requests stored on a Heavy Material Node. Table has a direct connection with the `raw_side_effects` table.
+Table holds data on raw results for the corresponding requests stored on a Heavy Material Node. Table has a direct connection with the `raw_requests` and `raw_side_effects` tables via the `request_id` field.
 
 | Field       | Data type    | Default value | Mandatory | Constraint | Description                                           |
 |-------------|--------------|---------------|-----------|------------|-------------------------------------------------------|
 | request_id  | varchar(256) |               | Yes       | Primary key | Reference to the request.                             |
-| result_body | bytea        |               | Yes       |      | Encrypted body of the result.         |
+| result_body | bytea        |               | Yes       |      | Serialized body of the result.         |
 
 
 ## Table `raw_side_effects`
 
-Table contains cached time-related data (record activate, amends and deactivates) that hasn't been organized into request-result pairs in the current pulse. This data is cached in case the missing data comes in the subsequent pulses.
+Table contains time-related data (record activate, amends and deactivates) that hasn't been organized into request-result pairs in the current pulse. Table has a direct connection with the `raw_requests` and `raw_results` tables via the `request_id` field. 
 
 | Field            | Data type    | Default value | Mandatory | Constraint |Description                                                          |
 |------------------|--------------|---------------|-----------|------------|----------------------------------------------------------------------|
 | id               | varchar(256) |               | Yes       | Primary key |Reference to the object state.                                       |
-| request_id       | varchar(256) |               | Yes       |  | Reference to the request that caused the object state creation.      |
-| side_effect_body | bytea        |               |           |  | Record body. Contains encrypted object state value. |
+| request_id       | varchar(256) |               | Yes       |  | Reference to the request on Insolar MainNet.      |
+| side_effect_body | bytea        |               |           |  | Record body. Contains serialized object state value. |
 
 ## Table `simple_transactions`
 
-Table holds data on existing transactions executed on Insolar MainNet. `Pulse` ensures causality in a distributed system, serves as a time sync tool and source of randomness. `Saga` is a type of request with with a guaranteed order of execution: if request #1 initiates a request #2 (a `Saga`) to another object, then request #2 is executed only after the request #1 has been completed. 
+Table holds data on existing transactions executed on Insolar MainNet. `Pulse` ensures causality in a distributed system, serves as a time sync tool and source of randomness. 
 
 | Field               | Data type        | Default value | Mandatory | Constraint | Description                                                                                                                                                   |
 |---------------------|------------------|---------------|-----------|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -116,7 +124,7 @@ Table holds data on existing transactions executed on Insolar MainNet. `Pulse` e
 | tx_id               | bytea            |               | Yes       | Unique | Reference to the transaction.                                                                                                                         |
 | status_registered   | boolean          |               | No        | | Transaction registration status.                                                                                              |
 | type                | transaction_type |               | No        | | Transaction type (`unknown`, `transfer`, `migration`, `release`).                                                                                             |
-| pulse_record        | bigint[]         |               | No        | Unique | Array of data for transaction index that is built using two elements from the array. This transaction index is built if SAGA result hasn't been received yet. |
+| pulse_record        | bigint[]         |               | No        | Unique | Array of data for building transaction index concatenating two elements from it. This transaction index is built if SAGA result hasn't been received yet. |
 | member_from_ref     | bytea            |               | No        |   | Reference to the sender of funds.                                                                                                                              |
 | member_to_ref       | bytea            |               | No        |   | Reference to the receiver of funds.                                                                                                                            |
 | deposit_to_ref      | bytea            |               | No        |   | Reference to the deposit funds are sent to.                                                                                                           |
@@ -124,6 +132,6 @@ Table holds data on existing transactions executed on Insolar MainNet. `Pulse` e
 | amount              | text             |               | No        |   | Amount of transferred XNS.                                                                                                                                    |
 | status_sent         | boolean          |               | No        |   | Status for Saga request (`true`—sent).
 | status_finished     | boolean          |               | No        |   | Completion status for Saga request (`true`—completed) upon receiving Saga result.                                                                             |
-| finish_success      | boolean          |               | No        |   | Success status for Saga request (`true`—finished successfully) upon receiving Saga result.                                                                   |
+| finish_success      | boolean          |               | No        |   | Success status for Saga request (`true`—finished successfully).                                                                   |
 | finish_pulse_record | bigint[]         |               |           | Unique | Array of data for transaction index that is built using two elements from the array. This transaction index is built if Saga result has been received.        |
-| fee                 | varchar(256)     |               |           |   | Transaction fee.                                                                                                                                              |
+| fee                 | varchar(256)     |               |           |   | Transaction fee. Non-zero for transfers between users' and zero                                                                                                                                             for migrations and deposit-to-current-account transfers. |
