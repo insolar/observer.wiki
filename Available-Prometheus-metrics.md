@@ -1,6 +1,8 @@
 Below you can find the full list of Insolar Observer node metrics available to the users.
 
-To use these metrics, [install Prometheus using the provided config.](https://github.com/insolar/observer/blob/master/README.md#markdown-header-deploy-the-monitoring-system). Optionally, you can install Grafana by the same link along with the custom dashboard provided by Insolar Team.
+To use these metrics, [install Prometheus using the provided config.](https://github.com/insolar/observer/blob/master/README.md#markdown-header-deploy-the-monitoring-system). 
+
+Optionally, you can install Grafana by the same link along with the custom dashboard provided by Insolar Team.
 
 | Name                                             | Type    | Description                                                                                                                                                                                  |
 |--------------------------------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
