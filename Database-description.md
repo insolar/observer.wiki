@@ -20,11 +20,11 @@ Table `deposits` holds data on all existing deposit accounts that belong to `mem
 | member_ref        | bytea          |               | No        |       | Reference to the member (Insolar Wallet's holder) object.                                                                                                                   |
 | transfer_date     | bigint         |               | No        |       | Deposit creation time in Unix format.                                                                                                                     |
 | hold_release_date | bigint         | 0             | Yes       |       | Releasing funds time in Unix format (full release).                                                                                                                      |
-| amount            | varchar(256)   |               | Yes       |       | Total XNS amount. Used in counting released and on-hold funds, in combination with 'balance' and the current time.                              |
+| amount            | varchar(256)   |               | Yes       |       | Total swapped XNS amount. Used in counting released and on-hold funds, in combination with 'balance' and the current time.                              |
 | balance           | varchar(256)   |               | Yes       |       | Amount of released funds on the deposit account. Used in counting released and on-hold funds, in combination with 'amount' and the current time. |
-| deposit_state     | bytea          |               | Yes       |       | Servicing field.                                                                                                                                         |
+| deposit_state     | bytea          |               | Yes       |       | Reference of a record that contains the latest deposit state. Used internally.                                                                                                                                         |
 | deposit_number    | bigint         |               | No        |       | Sequence number of the deposit.                                                                                                                          |
-| vesting           | bigint         | 0             | Yes       |       | Vesting period—timespan to gradually release the swapped XNS. The XNS Coins are subject to a 3-year vesting period for every portion of ERC-20 INS Tokens submitted for the Coin Swap. You can read more about vesting in [Coin swap terms & conditions](https://insolar.io/uploads/COIN%20SWAP%20TERMS%20AND%20CONDITIONS%2003%20Feb%202020.pdf).                                                                                                                                          |
+| vesting           | bigint         | 0             | Yes       |       | Vesting period—timespan to gradually release the swapped XNS. After the migration, the XNS Coins are subject to vesting according to rules of the swap. You can read more about vesting in [Coin swap](https://xns.insolar.io/coin-swap/).                                                                                                                                          |
 | vesting_step      | bigint         | 0             | Yes       |       | Duration of the vesting step.                                                                                                                            |
 
 ## Table gopg_migrations
@@ -54,7 +54,7 @@ Table holds details on members—Insolar Wallet’s holders on Insolar MainNet. 
 
 ## Table `migration_addresses`
 
-Table holds migration addresses—addresses for swapping INS (ERC-20) to XNS (Insolar coin) assigned to members.
+Table holds migration addresses—Ethereum addresses for swapping INS (ERC-20) to XNS (Insolar coin).
 
 | Field     | Data type    | Default value | Mandatory | Description                                               |
 |-----------|--------------|---------------|-----------|-----------------------------------------------------------|
