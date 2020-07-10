@@ -96,8 +96,8 @@ Table holds data on raw requests stored on a Heavy Material Node. A raw request 
 
 | Field        | Data type    | Default value | Mandatory | Constraint | Description                                         |
 |--------------|--------------|---------------|-----------|------------|-----------------------------------------------------|
-| request_id   | varchar(256) |               | Yes       | Primary key | Reference to the request on Insolar MainNet.                |
-| reason_id    | varchar(256) |               | Yes       |   | Reference to the request that initiated the request. |
+| request_id   | varchar(256) |               | Yes       | Primary key | Reference to the request that is being processed by an object on Insolar MainNet.                |
+| reason_id    | varchar(256) |               | Yes       |   | Reference to the request that caused processing (and creation) of the request referenced in `requiest_id`. |
 | request_body | bytea        |               | Yes       |   | Serialized body of the request.                      |
 
 ## Table `raw_results`
@@ -106,7 +106,7 @@ Table holds data on raw results for the corresponding requests stored on a Heavy
 
 | Field       | Data type    | Default value | Mandatory | Constraint | Description                                           |
 |-------------|--------------|---------------|-----------|------------|-------------------------------------------------------|
-| request_id  | varchar(256) |               | Yes       | Primary key | Reference to the request.                             |
+| request_id  | varchar(256) |               | Yes       | Primary key | Reference to the request that is being processed by an object on Insolar MainNet.                             |
 | result_body | bytea        |               | Yes       |      | Serialized body of the result.         |
 
 
@@ -117,7 +117,7 @@ Table contains time-related data (record activate, amends and deactivates) that 
 | Field            | Data type    | Default value | Mandatory | Constraint |Description                                                          |
 |------------------|--------------|---------------|-----------|------------|----------------------------------------------------------------------|
 | id               | varchar(256) |               | Yes       | Primary key |Reference to the object state.                                       |
-| request_id       | varchar(256) |               | Yes       |  | Reference to the request on Insolar MainNet.      |
+| request_id       | varchar(256) |               | Yes       |  | Reference to the request that is being processed by an object on Insolar MainNet.    |
 | side_effect_body | bytea        |               |           |  | Record body. Contains serialized object state value. |
 
 ## Table `simple_transactions`
