@@ -4,7 +4,7 @@ To use these metrics, [install Prometheus using the provided config](https://git
 
 Optionally, you can [install Grafana along with the custom dashboard](https://github.com/insolar/observer/blob/master/README.md#markdown-header-deploy-the-monitoring-system) to have a visual representation of most of these metrics.
 
-<img src="https://github.com/insolar/docs/blob/master/docs/source/imgs/observer/observer_node_grafana_board_full_sync.png"></img>
+[<img src="https://github.com/insolar/docs/blob/master/docs/source/imgs/observer/observer_node_grafana_board_full_sync.png">](https://github.com/insolar/docs/blob/master/docs/source/imgs/observer/observer_node_grafana_board_full_sync.png)
 
 | Name                                             | Type    | Description                                                                                                                                                                                  |
 |--------------------------------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
