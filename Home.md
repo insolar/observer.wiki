@@ -1,4 +1,4 @@
-## Welcome to Insolar Observer node Wiki!
+## Welcome to Insolar Observer node wiki!
 
 Here you can find additional details on Insolar Observer node:
 
