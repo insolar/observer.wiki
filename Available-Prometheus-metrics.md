@@ -1,8 +1,8 @@
 Below you can find the full list of Insolar Observer node metrics available to the users.
 
-To use these metrics, [install Prometheus](https://prometheus.io/docs/prometheus/latest/installation/) using [the provided config](https://github.com/insolar/observer/blob/master/scripts/monitor/prometheus/prometheus.yaml). 
+To use these metrics, [install Prometheus](https://prometheus.io/docs/prometheus/latest/installation/) and deploy it using the [provided config](https://github.com/insolar/observer/blob/master/scripts/monitor/prometheus/prometheus.yaml). 
 
-Optionally, you can [install Grafana](https://grafana.com/docs/grafana/latest/installation/) along with the [custom dashboard](https://github.com/insolar/observer/blob/master/scripts/monitor/grafana/dashboards/observer.json) to have a visual representation of most of these metrics.
+Optionally, you can [install Grafana](https://grafana.com/docs/grafana/latest/installation/) and import the [custom dashboard](https://github.com/insolar/observer/blob/master/scripts/monitor/grafana/dashboards/observer.json) to have a visual representation of most of these metrics.
 
 [<img src="https://github.com/insolar/docs/blob/master/docs/source/imgs/observer/observer_node_grafana_board_full_sync.png">](https://github.com/insolar/docs/blob/master/docs/source/imgs/observer/observer_node_grafana_board_full_sync.png)
 
