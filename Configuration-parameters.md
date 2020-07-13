@@ -1,8 +1,8 @@
-At the step of building/generating configs, you've created three configuration files at `./.artifacts/` for your Insolar Observer node instance (later "the Node):
+At the step of building/generating configs, you've created three configuration files at `./.artifacts/` for your Insolar Observer node instance:
 
 * `migrate.yaml` with database parameters for a PostgreSQL instance you're using to store data obtained from Insolar Platform.
-* `observer.yaml` with parameters for your Node that collects data from Insolar Platform.
-* `observerapi.yaml` with parameters for your Node API that gives you access to the stored data.
+* `observer.yaml` with parameters for your Observer node that collects data from Insolar Platform.
+* `observerapi.yaml` with parameters for your Observer node API that gives you access to the stored data.
 
 Below you can find detailed description of parameters in these configuration files.
 
@@ -54,13 +54,13 @@ Replication service parameters.
 
 | Parameter           | Data type | Default value  | Recommended | Description                                                                                                                                                          |
 |---------------------|-----------|----------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| addr                | string    | explorer.insolar.io:443 |  Use the default address | Address of a Heavy Material Node on Insolar Platform. For the actual address, contact Insolar Team [as described in the repo readme](https://github.com/insolar/observer/blob/master/README.md).                                                                                                       |
-| maxtransportmsg     | int       | 1073741824     | 1073741824            | Maximum message size for Insolar Observer node to send to and receive from a Heavy Material Node run on Insolar Platform.                                    |
-| attempts            | int       | 2147483647     | 2147483647            | Maximum number of request attempts from Insolar Observer node to a Heavy Material Node.                                                                      |
-| attemptinterval     | string    | 10s            | 5s            | Interval between requests in the regular mode—after a full sync with a Heavy Material Node. Usually equal to one pulse, which is currently 10s.              |
-| fastforwardinterval | string    | 250ms          |  20ms           | Interval between requests in the fast forward mode—while catching up with the latest state of a Heavy Material Node.                                         |
-| batchsize           | uint32    | 2000           | 20000            | Maximum size of a record batch for a Heavy Material Node to stream to Insolar Observer node. Used to balance the RAM load on Insolar Observer node instance. |
-| cachesize           | int       | 10000          | 10000            | Hot cache for the latest records received from a Heavy Material Node. Used for faster data operation.                                                        |
+| addr                | string    | explorer.insolar.io:443 |  Use the default address | Address of the Heavy Material Node on Insolar Platform. For the actual address, contact Insolar Team [as described in the repo readme](https://github.com/insolar/observer/blob/master/README.md).                                                                                                       |
+| maxtransportmsg     | int       | 1073741824     | 1073741824            | Maximum message size for Insolar Observer node to send to and receive from the Heavy Material Node run on Insolar Platform.                                    |
+| attempts            | int       | 2147483647     | 2147483647            | Maximum number of request attempts from Insolar Observer node to the Heavy Material Node.                                                                      |
+| attemptinterval     | string    | 10s            | 5s            | Interval between requests in the regular mode—after a full sync with the Heavy Material Node. Usually equal to one pulse, which is currently 10s.              |
+| fastforwardinterval | string    | 250ms          |  20ms           | Interval between requests in the fast forward mode—while catching up with the latest state of the Heavy Material Node.                                         |
+| batchsize           | uint32    | 2000           | 20000            | Maximum size of a record batch for the Heavy Material Node to stream to Insolar Observer node. Used to balance the RAM load on Insolar Observer node instance. |
+| cachesize           | int       | 10000          | 10000            | Hot cache for the latest records received from the Heavy Material Node. Used for faster data operation.                                                        |
 | listen           | string       | :8888          | Port of your choosing.         | Local address to obtain metrics data from Insolar Observer node. Data is obtained in the Prometheus format.                                                       |
 
 #### `auth` subsection
@@ -75,7 +75,7 @@ Authentication parameters.
 | password      | string    | ""        | Your actual password                | Password for your Insolar Observer node instance. For the registration process, contact Insolar Team [as described in the repo readme](https://github.com/insolar/observer/blob/master/README.md).                                                                                  |
 | refreshoffset | int       | 60                         | 120                                    | Timespan in seconds till the token expiration moment. A new token is obtained within this timespan. Ensures a new one is obtained before the current one expires.                                                      |
 | timeout       | string    | 15s                        |   15s                                  | Time to wait for an answer from an Insolar authentication service.                                                                                                                                                     |
-| insecuretls   | boolean   | false                      | false                               | Indicator of a secure connection to an Insolar authentication service and a Heavy Material Node. Available values: `true`—HTTP connection, `false`—secure connection.                                          |
+| insecuretls   | boolean   | false                      | false                               | Indicator of a secure connection to an Insolar authentication service and the Heavy Material Node. Available values: `true`—HTTP connection, `false`—secure connection.                                          |
   
 
 
