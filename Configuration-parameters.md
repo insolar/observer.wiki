@@ -48,7 +48,7 @@ Database parameters.
 | attempts        | int       | 5                                                      | 5            | Maximum number of attempts to connect to the database.                                                                                            |
 | attemptinterval | string    | 3s                                                     |  3s           | Interval between connection attempts. Go syntax requires explicit declaration of time units, otherwise any int value is recognized as nanosecond. |
 
-### replicator section
+### `replicator` section
 
 Replication service parameters.
 
@@ -63,7 +63,7 @@ Replication service parameters.
 | cachesize           | int       | 10000          | 10000            | Hot cache for the latest records received from a Heavy Material Node. Used for faster data operation.                                                        |
 | listen           | string       | :8888          | Port of your choosing.         | Local address to obtain metrics data from Insolar Observer node. Data is obtained in the Prometheus format.                                                       |
 
-#### auth subsection
+#### `auth` subsection
 
 Authentication parameters.
 
