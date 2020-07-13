@@ -18,6 +18,8 @@ A member can also transfer funds within Insolar MainNet or TestNet. A transfer i
 
 # Table description
 
+![Observer database model](https://github.com/insolar/docs/blob/master/docs/source/imgs/observer/observer_db_model.png)
+
 Below you can find description of each table and fields in it.
 
 ## Table `deposits`
