@@ -1,8 +1,8 @@
-At the step of building/generating configs, you've created three configuration files at `./.artifacts/` for your Insolar Observer node instance:
+At the step of building/generating configs, you've created three configuration files at `./.artifacts/` for your Insolar Observer node instance (later "the Node):
 
 * `migrate.yaml` with database parameters for a PostgreSQL instance you're using to store data obtained from Insolar Platform.
-* `observer.yaml` with parameters for your Observer node that collects data from Insolar Platform.
-* `observerapi.yaml` with parameters for your Observer node API that gives you access to the stored data.
+* `observer.yaml` with parameters for your Node that collects data from Insolar Platform.
+* `observerapi.yaml` with parameters for your Node API that gives you access to the stored data.
 
 Below you can find detailed description of parameters in these configuration files.
 
