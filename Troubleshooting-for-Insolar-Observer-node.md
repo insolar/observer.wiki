@@ -14,7 +14,7 @@ _______________
 
 Problem: The Node cannot reach Insolar MainNet and user sees `desc = "transport: Error while dialling dial tcp XXX.XXX.XXX.XXX:YYY: i/o timeout"` in the logs.
 
-Possible cause: Insolar MainNet may be inaccessible due to an urgent maintenance.
+Possible cause: Insolar MainNet may be inaccessible due to an urgent unexpected maintenance.
 
 Solution: Let the Node keep reconnecting and when the maintenance is done the Node will auto-resume downloading data from the MainNet.
 
