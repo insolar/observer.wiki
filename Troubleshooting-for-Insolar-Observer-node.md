@@ -51,11 +51,3 @@ replicator:
       password: ""
 ```
 3. If your login and password are set correctly correctly, the case may be that there has been unrecognized activity from your account and it has been temporarily suspended. In this case, please contact Insolar Team on Telegram or [via email](mailto:support@insolar.io).
-
-_______________
-
-**Case #5**
-
-Problem: Insolar MainNet temporarily goes in the ready-only mode.
-
-Solution: Read-only mode does not affect the Node users, except the fact that received pulses will have no records, as transfers are not available in this mode.
