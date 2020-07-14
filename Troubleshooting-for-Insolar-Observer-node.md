@@ -58,4 +58,4 @@ _______________
 
 Problem: Insolar MainNet temporarily goes in the ready-only mode.
 
-Solution: Read-only mode does not affect the Node users, except the fact that received pulses will have no records in this case, as transfers are not available in this mode.
+Solution: Read-only mode does not affect the Node users, except the fact that received pulses will have no records, as transfers are not available in this mode.
