@@ -2,7 +2,7 @@ Below you can find some possible error cases and solutions for them.
 
 **Case #1**
 
-Problem: The Node cannot reach Insolar MainNet and user sees `desc = "transport: Error while dialing dial tcp: lookup XXX.XXX.XXX.XXX: no such host` in the logs.
+Problem: The Node cannot reach Insolar MainNet and user sees `desc = "transport: Error while dialling dial tcp: lookup XXX.XXX.XXX.XXX: no such host` in the logs.
 
 Possible cause: Internet connection is down.
 
