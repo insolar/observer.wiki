@@ -4,7 +4,7 @@ Below you can find some possible error cases and solutions for them.
 
 Problem: The Node cannot reach Insolar MainNet and user sees `desc = "transport: Error while dialing dial tcp: lookup XXX.XXX.XXX.XXX: no such host` in the logs.
 
-Possible case: Internet connection is down.
+Possible cause: Internet connection is down.
 
 Solution: Wait till your connection is restored or actively restore your connection if possible. The Node keeps reconnecting and logging its reconnecting attempts till the connection is up.
 
