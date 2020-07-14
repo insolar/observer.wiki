@@ -8,6 +8,7 @@ Possible case: Internet connection is down.
 
 Solution: Wait till your connection is restored or actively restore your connection if possible. The Node keeps reconnecting and logging its reconnecting attempts till the connection is up.
 
+_______________
 
 **Case #2**
 
@@ -17,6 +18,7 @@ Possible cause: Insolar MainNet may be inaccessible due to an urgent maintenance
 
 Solution: Let the Node reconnect and when the maintenance is done the Node will auto-resume downloading data from the MainNet.
 
+_______________
 
 **Case #3**
 
@@ -26,6 +28,7 @@ Possible cause: Not enough SSD space allocated for the PostgreSQL database where
 
 Solution: Allocate more space and restart your Node instance.
 
+_______________
 
 **Case #4**
 
@@ -49,6 +52,7 @@ replicator:
 ```
 3. If your login and password are set correctly correctly, the case may be that there has been unrecognized activity from your account and it has been temporarily suspended. In this case, please contact Insolar Team on Telegram or [via email](mailto:support@insolar.io).
 
+_______________
 
 **Case #5**
 
