@@ -7,6 +7,6 @@ Here you can find additional details on Insolar Observer node:
 * [Prometheus metrics for Insolar Observer node](https://github.com/insolar/observer/wiki/Available-Prometheus-metrics)
 
 Also, you can:
-* [Verify data immutability on Insolar MainNet](https://github.com/insolar/observer/wiki/Verifying-data-immutability-on-Insolar-MainNet)
+* [Verify data immutability in Insolar MainNet](https://github.com/insolar/observer/wiki/Verifying-data-immutability-in-Insolar-MainNet)
 
 
