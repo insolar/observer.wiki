@@ -1,5 +1,3 @@
-# Verifying data immutability in Insolar MainNet
-
 With the help of this document, you’ll learn how to check that transaction data in Insolar MainNet remains immutable with time.
 
 In particular, you’ll learn:
