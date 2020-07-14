@@ -12,7 +12,7 @@ _______________
 
 **Case #2**
 
-Problem: The Node cannot reach Insolar MainNet and user sees `desc = "transport: Error while dialing dial tcp XXX.XXX.XXX.XXX:YYY: i/o timeout"` in the logs.
+Problem: The Node cannot reach Insolar MainNet and user sees `desc = "transport: Error while dialing dial tcp XXX.XXX.XXX.XXX:YYYY: connect: connection refused timeout"` in the logs.
 
 Possible cause: Insolar MainNet may be inaccessible due to an urgent unexpected maintenance.
 
