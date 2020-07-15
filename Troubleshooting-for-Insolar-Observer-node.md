@@ -33,16 +33,6 @@ _______________
 
 **Case #4**
 
-Problem: User sees `panic: failed to insert record to storage: can't insert batch of requests: ERROR #XXXXX could not extend file "XXXXXX": No space left on device` in the logs.
-
-Possible cause: Not enough SSD space allocated for the PostgreSQL database where the Node writes the data.
-
-Solution: Allocate more space and restart your Node instance.
-
-_______________
-
-**Case #5**
-
 Problem: The Node isn't downloading the data and user sees `rpc error: code = Unauthenticated desc = transport: can't get access_token` in the logs.
 
 Possible causes: 
@@ -62,3 +52,13 @@ replicator:
       password: ""
 ```
 3. If your login and password are set correctly correctly, the case may be that there has been unrecognized activity from your account and it has been temporarily suspended. In this case, please contact Insolar Team on Telegram or [via email](mailto:support@insolar.io).
+
+_______________
+
+**Case #5**
+
+Problem: User sees `panic: failed to insert record to storage: can't insert batch of requests: ERROR #XXXXX could not extend file "XXXXXX": No space left on device` in the logs.
+
+Possible cause: Not enough SSD space allocated for the PostgreSQL database where the Node writes the data.
+
+Solution: Allocate more space and restart your Node instance.
