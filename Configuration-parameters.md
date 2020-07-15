@@ -1,7 +1,7 @@
 At the step of building/generating configs, you've created three configuration files at `./.artifacts/` for your Insolar Observer node instance:
 
-* `migrate.yaml` with database parameters for a PostgreSQL instance you're using to store data obtained from Insolar Platform.
-* `observer.yaml` with parameters for your Observer node that collects data from Insolar Platform.
+* `migrate.yaml` with database parameters for a PostgreSQL instance you're using to store data obtained from Insolar MainNet.
+* `observer.yaml` with parameters for your Observer node that collects data from Insolar MainNet.
 * `observerapi.yaml` with parameters for your Observer node API that gives you access to the stored data.
 
 Below you can find detailed description of parameters in these configuration files.
@@ -54,8 +54,8 @@ Replication service parameters.
 
 | Parameter           | Data type | Default value  | Recommended | Description                                                                                                                                                          |
 |---------------------|-----------|----------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| addr                | string    | explorer.insolar.io:443 |  Use the default address | Address of the Heavy Material Node on Insolar Platform. For the actual address, contact Insolar Team [as described in the repo readme](https://github.com/insolar/observer/blob/master/README.md).                                                                                                       |
-| maxtransportmsg     | int       | 1073741824     | 1073741824            | Maximum message size for Insolar Observer node to send to and receive from the Heavy Material Node run on Insolar Platform.                                    |
+| addr                | string    | explorer.insolar.io:443 |  Use the default address | Address of the Heavy Material Node on Insolar MainNet. For the actual address, contact Insolar Team [as described in the repo readme](https://github.com/insolar/observer/blob/master/README.md).                                                                                                       |
+| maxtransportmsg     | int       | 1073741824     | 1073741824            | Maximum message size for Insolar Observer node to send to and receive from the Heavy Material Node run on Insolar MainNet.                                    |
 | attempts            | int       | 2147483647     | 2147483647            | Maximum number of request attempts from Insolar Observer node to the Heavy Material Node.                                                                      |
 | attemptinterval     | string    | 10s            | 5s            | Interval between requests in the regular mode—after a full sync with the Heavy Material Node. Usually equal to one pulse, which is currently 10s.              |
 | fastforwardinterval | string    | 250ms          |  20ms           | Interval between requests in the fast forward mode—while catching up with the latest state of the Heavy Material Node.                                         |
