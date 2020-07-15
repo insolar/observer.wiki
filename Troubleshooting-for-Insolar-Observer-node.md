@@ -2,13 +2,24 @@ Below you can find some possible error cases and solutions for them.
 
 **Case #1**
 
-Problem: The Node cannot reach Insolar MainNet and user sees `desc = "transport: Error while dialing dial tcp: lookup XXX.XXX.XXX.XXX: no such host"` or `desc = "transport: Error while dialing dial tcp 137.117.138.205:5678: connect: network is unreachable` in the logs.
+Problem: The Node cannot reach Insolar MainNet and user sees `desc = "transport: Error while dialing dial tcp 137.117.138.205:5678: connect: network is unreachable` in the logs.
 
 Possible cause: Internet connection is down.
 
 Solution: Wait till your connection is restored or actively restore your connection if possible. The Node keeps reconnecting and logging its reconnecting attempts till the connection is up.
 
 _______________
+
+**Case #2**
+
+Problem: The Node cannot reach Insolar MainNet and user sees `desc = "transport: Error while dialing dial tcp: lookup XXX.XXX.XXX.XXX: no such host"` in the logs.
+
+Possible cause: Incorrect address of the Insolar authentication service or Insolar MainNet in the `<path_to_your_observer_node>/.artifacts/observer.yaml` configuration file.
+
+Solution: Use the default value for the `addr` and `url` parameters in `observer.yaml`. If the problem persists, check that your Internet connection is active. If everything is fine with the connection, [contact Insolar Team](mailto:support@insolar.io) to learn if the address of the Insolar authentication service or Insolar MainNet has changed.
+
+_______________
+
 
 **Case #2**
 
