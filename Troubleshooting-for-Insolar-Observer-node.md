@@ -21,7 +21,7 @@ Solution: Use the default value for the `addr` and `url` parameters in `observer
 _______________
 
 
-**Case #2**
+**Case #3**
 
 Problem: The Node cannot reach Insolar MainNet and user sees `desc = "transport: Error while dialing dial tcp XXX.XXX.XXX.XXX:YYYY: connect: connection refused timeout"` in the logs.
 
@@ -31,7 +31,7 @@ Solution: Let the Node keep reconnecting and when the maintenance is done the No
 
 _______________
 
-**Case #3**
+**Case #4**
 
 Problem: User sees `panic: failed to insert record to storage: can't insert batch of requests: ERROR #XXXXX could not extend file "XXXXXX": No space left on device` in the logs.
 
@@ -41,7 +41,7 @@ Solution: Allocate more space and restart your Node instance.
 
 _______________
 
-**Case #4**
+**Case #5**
 
 Problem: The Node isn't downloading the data and user sees `rpc error: code = Unauthenticated desc = transport: can't get access_token` in the logs.
 
