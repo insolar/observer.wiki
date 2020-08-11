@@ -62,3 +62,13 @@ Problem: User sees `panic: failed to insert record to storage: can't insert batc
 Possible cause: Not enough SSD space allocated for the PostgreSQL database where the Node writes the data.
 
 Solution: Allocate more space and restart your Node instance.
+
+_______________
+
+**Case #6**
+
+Problem: User sees `version of the observer is outdated. Please upgrade this client`. Observer node cannot get fresh data flow from the trusted Heavy Material Node.
+
+Possible cause: Insolar MainNet has undergone an update. User's Observer node instance needs to be updated. 
+
+Solution: Update Observer node instance as described in the [Observer node readme](https://github.com/insolar/observer/blob/master/README.md).
