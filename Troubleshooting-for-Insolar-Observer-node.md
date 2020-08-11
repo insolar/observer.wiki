@@ -67,7 +67,7 @@ _______________
 
 **Case #6**
 
-Problem: User sees `version of the observer is outdated. Please upgrade this client`. Observer node cannot get fresh data flow from the trusted Heavy Material Node.
+Problem: User sees `version of the observer is outdated. Please upgrade this client`. Observer node cannot get fresh data from the trusted Heavy Material Node.
 
 Possible cause: Insolar MainNet has undergone an update. User's Observer node instance needs to be updated to match the current MainNet version. 
 
