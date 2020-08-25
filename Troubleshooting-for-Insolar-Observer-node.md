@@ -67,8 +67,8 @@ _______________
 
 **Case #6**
 
-Problem: The Node exits with code 1 and the user sees `version of the observer is outdated. Please upgrade this client` the logs.
+Problem: Node exits with code 1 and user sees `version of the observer is outdated. Please upgrade this client` the logs.
 
 Possible cause: Insolar MainNet has undergone an update. User's Node instance needs to be updated to match the current MainNet version. 
 
-Solution: Update Observer node instance as described in the [Node readme](https://github.com/insolar/observer/blob/master/README.md#future-node-updates).
+Solution: Update your Node instance as described in the [Node readme](https://github.com/insolar/observer/blob/master/README.md#future-node-updates).
